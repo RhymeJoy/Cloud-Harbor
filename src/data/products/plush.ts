@@ -218,26 +218,110 @@ const pinkiePieShoulderBag: Product = {
   ]
 };
 
-const standingPlushItems: LyingPlushItem[] = [
+type StandingPlushItem = {
+  id: string;
+  imageCode?: string;
+  price: number;
+  originalPrice?: number | string;
+  stock: number;
+  size: LocalizedText;
+  character: LocalizedText;
+};
+
+const standingPlushItems: StandingPlushItem[] = [
   {
     id: '8',
     imageCode: 'TS',
     price: 800,
     originalPrice: 900,
     stock: 1,
+    size: { 'zh-TW': '12吋', en: '12-inch' },
     character: { 'zh-TW': '暮光閃閃', en: 'Twilight Sparkle' }
   },
   {
     id: '9',
     imageCode: 'FS',
     price: 800,
-    originalPrice: "已售出 待補貨",
+    originalPrice: 900,
     stock: 1,
+    size: { 'zh-TW': '12吋', en: '12-inch' },
     character: { 'zh-TW': '柔柔', en: 'Fluttershy' }
+  },
+  {
+    id: '10',
+    price: 800,
+    originalPrice: 900,
+    stock: 1,
+    size: { 'zh-TW': '12吋', en: '12-inch' },
+    character: { 'zh-TW': '雲寶', en: 'Rainbow Dash' }
+  },
+  {
+    id: '11',
+    price: 800,
+    originalPrice: 900,
+    stock: 1,
+    size: { 'zh-TW': '12吋', en: '12-inch' },
+    character: { 'zh-TW': '珍奇', en: 'Rarity' }
+  },
+  {
+    id: '12',
+    price: 800,
+    originalPrice: 900,
+    stock: 1,
+    size: { 'zh-TW': '12吋', en: '12-inch' },
+    character: { 'zh-TW': '蘋果嘉兒', en: 'Applejack' }
+  },
+  {
+    id: '13',
+    price: 800,
+    originalPrice: 900,
+    stock: 1,
+    size: { 'zh-TW': '12吋', en: '12-inch' },
+    character: { 'zh-TW': '碧琪', en: 'Pinkie Pie' }
+  },
+  {
+    id: '14',
+    imageCode: 'TS-60',
+    price: 4800,
+    stock: 1,
+    size: { 'zh-TW': '60公分', en: '60 cm' },
+    character: { 'zh-TW': '暮光閃閃', en: 'Twilight Sparkle' }
+  },
+  {
+    id: '15',
+    imageCode: 'RD-60',
+    price: 4800,
+    stock: 1,
+    size: { 'zh-TW': '60公分', en: '60 cm' },
+    character: { 'zh-TW': '雲寶', en: 'Rainbow Dash' }
+  },
+  {
+    id: '16',
+    imageCode: 'RR-60',
+    price: 4800,
+    stock: 1,
+    size: { 'zh-TW': '60公分', en: '60 cm' },
+    character: { 'zh-TW': '珍奇', en: 'Rarity' }
+  },
+  {
+    id: '17',
+    imageCode: 'AJ-60',
+    price: 4800,
+    stock: 1,
+    size: { 'zh-TW': '60公分', en: '60 cm' },
+    character: { 'zh-TW': '蘋果嘉兒', en: 'Applejack' }
+  },
+  {
+    id: '18',
+    imageCode: 'PP-60',
+    price: 4800,
+    stock: 1,
+    size: { 'zh-TW': '60公分', en: '60 cm' },
+    character: { 'zh-TW': '碧琪', en: 'Pinkie Pie' }
   }
 ];
 
-const createStandingPlushProduct = (item: LyingPlushItem): Product => {
+const createStandingPlushProduct = (item: StandingPlushItem): Product => {
   const characterZh = localize(item.character, 'zh-TW');
   const characterEn = localize(item.character, 'en');
 
@@ -248,29 +332,45 @@ const createStandingPlushProduct = (item: LyingPlushItem): Product => {
     originalPrice: item.originalPrice,
     stock: item.stock,
     stockText: {
-      'zh-TW': '1 隻',
-      en: '1 plush toy'
+      'zh-TW': `${item.stock} 隻`,
+      en: `${item.stock} plush toy`
     },
     images: [
-      publicAsset(`products/Plush/stand-${item.imageCode.toLowerCase()}.avif`),
-      publicAsset('products/Plush/stand-mane3.avif')
+      publicAsset(
+        item.imageCode
+          ? `products/Plush/stand-${item.imageCode.toLowerCase()}.avif`
+          : 'products/Plush/stand-mane3.avif'
+      ),
+      publicAsset(
+        item.size['zh-TW'] === '60公分'
+          ? 'products/Plush/stand-mane6-60.avif'
+          : 'products/Plush/stand-mane3.avif'
+      )
     ],
     location: {
       'zh-TW': '現場販售',
       en: 'Available at the Booth'
     },
     name: {
-      'zh-TW': `${characterZh} 12吋站姿布偶`,
-      en: `${characterEn} 12-inch Standing Plush`
+      'zh-TW': `${characterZh} ${item.size['zh-TW']}站姿布偶`,
+      en: `${characterEn} ${item.size.en} Standing Plush`
     },
     tag: item.character,
     description: {
-      'zh-TW': `${characterZh} 12吋站姿布偶，振光玩具出品，適合擺放、拍照與收藏。`,
-      en: `${characterEn} 12-inch standing plush by Zhen Guang Toys for display, photos, and collecting.`
+      'zh-TW': item.size['zh-TW'] === '60公分'
+        ? `${characterZh} 60公分大型站姿骨架布偶，正版彩虹小馬商品，適合擺放、拍照與收藏。`
+        : `${characterZh} ${item.size['zh-TW']}站姿布偶，振光玩具出品，適合擺放、拍照與收藏。`,
+      en: item.size.en === '60 cm'
+        ? `${characterEn} 60 cm large standing framed plush, official My Little Pony merchandise for display, photos, and collecting.`
+        : `${characterEn} ${item.size.en} standing plush by Zhen Guang Toys for display, photos, and collecting.`
     },
     details: {
-      'zh-TW': `12吋站姿布偶，角色為${characterZh}，由振光玩具製作。站立造型適合放在展示櫃、桌面或收藏空間。`,
-      en: `A 12-inch standing plush featuring ${characterEn}, made by Zhen Guang Toys. Its upright design is suitable for shelves, desks, and collectible displays.`
+      'zh-TW': item.size['zh-TW'] === '60公分'
+        ? `正版彩虹小馬商品，60公分大型小馬，角色為${characterZh}。四肢內含骨架，可以凹出不同姿勢，適合展示與收藏。`
+        : `12吋站姿布偶，角色為${characterZh}，由振光玩具製作。站立造型適合放在展示櫃、桌面或收藏空間。`,
+      en: item.size.en === '60 cm'
+        ? `Official My Little Pony merchandise featuring ${characterEn} as a 60 cm large pony. The four limbs contain internal frames, allowing the plush to be posed in different positions for display and collecting.`
+        : `A 12-inch standing plush featuring ${characterEn}, made by Zhen Guang Toys. Its upright design is suitable for shelves, desks, and collectible displays.`
     },
     shipping: {
       'zh-TW': '主要於活動現場販售與取貨，布偶數量有限，售完為止。',
@@ -278,7 +378,10 @@ const createStandingPlushProduct = (item: LyingPlushItem): Product => {
     },
     badges: [
       item.character,
-      { 'zh-TW': '12吋', en: '12-inch' },
+      item.size,
+      ...(item.size['zh-TW'] === '60公分'
+        ? [{ 'zh-TW': '骨架布偶', en: 'Framed Plush' }]
+        : []),
       { 'zh-TW': '站姿布偶', en: 'Standing Plush' },
       { 'zh-TW': '振光玩具', en: 'Zhen Guang Toys' }
     ],
@@ -288,9 +391,15 @@ const createStandingPlushProduct = (item: LyingPlushItem): Product => {
         en: `Character: ${characterEn}.`
       },
       {
-        'zh-TW': '振光玩具製作，12吋站姿造型適合收藏展示。',
-        en: 'Made by Zhen Guang Toys in a 12-inch standing design for collectible display.'
+        'zh-TW': `振光玩具製作，${item.size['zh-TW']}站姿造型適合收藏展示。`,
+        en: `Made by Zhen Guang Toys in a ${item.size.en} standing design for collectible display.`
       },
+      ...(item.size['zh-TW'] === '60公分'
+        ? [{
+            'zh-TW': '正版彩虹小馬商品，四肢內含骨架，可以凹姿勢。',
+            en: 'Official My Little Pony merchandise with internal frames in all four limbs for posing.'
+          }]
+        : []),
       {
         'zh-TW': '此角色現貨僅 1 隻，數量有限。',
         en: 'Only one of this character is available.'
@@ -303,8 +412,23 @@ const createStandingPlushProduct = (item: LyingPlushItem): Product => {
       },
       {
         label: { 'zh-TW': '形式', en: 'Format' },
-        value: { 'zh-TW': '12吋站姿布偶', en: '12-inch Standing Plush' }
+        value: {
+          'zh-TW': `${item.size['zh-TW']}${item.size['zh-TW'] === '60公分' ? '骨架' : ''}站姿布偶`,
+          en: `${item.size.en}${item.size.en === '60 cm' ? ' Framed' : ''} Standing Plush`
+        }
       },
+      ...(item.size['zh-TW'] === '60公分'
+        ? [
+            {
+              label: { 'zh-TW': '商品', en: 'Product Type' },
+              value: { 'zh-TW': '正版彩虹小馬商品', en: 'Official My Little Pony Merchandise' }
+            },
+            {
+              label: { 'zh-TW': '特色', en: 'Feature' },
+              value: { 'zh-TW': '四肢內含骨架，可凹姿勢', en: 'Internal frames in all four limbs for posing' }
+            }
+          ]
+        : []),
       {
         label: { 'zh-TW': '角色', en: 'Character' },
         value: item.character
