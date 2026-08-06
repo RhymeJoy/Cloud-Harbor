@@ -73,14 +73,6 @@ const gummySurpriseEggItems: GummySurpriseEggItem[] = [
     stock: 6,
     character: { 'zh-TW': '雲寶', en: 'Rainbow Dash' }
   },
-  {
-    id: '9',
-    imageCode: 'rr',
-    price: 90,
-    originalPrice: "已售出 待補貨",
-    stock: 6,
-    character: { 'zh-TW': '珍奇', en: 'Rarity' }
-  }
 ];
 
 const localize = (text: LocalizedText, locale: keyof LocalizedText) => text[locale];
