@@ -249,6 +249,7 @@ const standingPlushItems: StandingPlushItem[] = [
   },
   {
     id: '10',
+    imageCode: 'RD',
     price: 800,
     originalPrice: 900,
     stock: 1,
@@ -257,6 +258,7 @@ const standingPlushItems: StandingPlushItem[] = [
   },
   {
     id: '11',
+    imageCode: 'RR',
     price: 800,
     originalPrice: 900,
     stock: 1,
@@ -265,6 +267,7 @@ const standingPlushItems: StandingPlushItem[] = [
   },
   {
     id: '12',
+    imageCode: 'AJ',
     price: 800,
     originalPrice: 900,
     stock: 1,
@@ -273,6 +276,7 @@ const standingPlushItems: StandingPlushItem[] = [
   },
   {
     id: '13',
+    imageCode: 'PP',
     price: 800,
     originalPrice: 900,
     stock: 1,
@@ -339,13 +343,20 @@ const createStandingPlushProduct = (item: StandingPlushItem): Product => {
       publicAsset(
         item.imageCode
           ? `products/Plush/stand-${item.imageCode.toLowerCase()}.avif`
-          : 'products/Plush/stand-mane3.avif'
+          : 'products/Plush/stand-mane3-1.avif'
       ),
-      publicAsset(
-        item.size['zh-TW'] === '60公分'
-          ? 'products/Plush/stand-mane6-60.avif'
-          : 'products/Plush/stand-mane3.avif'
-      )
+      ...(item.size['zh-TW'] === '60公分'
+        ? [publicAsset('products/Plush/stand-mane6-60.avif')]
+        : [
+            publicAsset(
+              ['TS', 'FS', 'PP'].includes(item.imageCode ?? '')
+                ? 'products/Plush/stand-mane3-1.avif'
+                : 'products/Plush/stand-mane3-2.avif'
+            )
+          ]),
+      ...(item.size['zh-TW'] === '60公分'
+        ? []
+        : [publicAsset('products/Plush/stand-mane6.avif')])
     ],
     location: {
       'zh-TW': '現場販售',

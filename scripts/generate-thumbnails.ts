@@ -57,11 +57,11 @@ const collectImages = async (directory: string): Promise<ImageJob[]> => {
   return jobs;
 };
 
-const shouldGenerate = async ({ target }: ImageJob) => {
+const shouldGenerate = async ({ source, target }: ImageJob) => {
   try {
-    await stat(target);
+    const [sourceStats, targetStats] = await Promise.all([stat(source), stat(target)]);
 
-    return false;
+    return sourceStats.mtimeMs > targetStats.mtimeMs;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
       return true;
