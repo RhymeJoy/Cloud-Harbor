@@ -3,7 +3,7 @@ import type { LocalizedText, Product } from './types';
 
 type ColaCanItem = {
   id: string;
-  imageCode: string;
+  imageCode?: string;
   stock: number;
   character: LocalizedText;
 };
@@ -53,12 +53,18 @@ const colaCanItems: ColaCanItem[] = [
     imageCode: 'PP',
     stock: 5,
     character: { 'zh-TW': '碧琪', en: 'Pinkie Pie' }
+  },
+  {
+    id: '7',
+    // imageCode: 'Luna',
+    stock: 1,
+    character: { 'zh-TW': '月亮公主', en: 'Princess Luna' }
   }
 ];
 
 const gummySurpriseEggItems: GummySurpriseEggItem[] = [
   {
-    id: '7',
+    id: '8',
     imageCode: 'fs',
     price: 90,
     originalPrice: 100,
@@ -66,7 +72,7 @@ const gummySurpriseEggItems: GummySurpriseEggItem[] = [
     character: { 'zh-TW': '柔柔', en: 'Fluttershy' }
   },
   {
-    id: '8',
+    id: '9',
     imageCode: 'rd',
     price: 90,
     originalPrice: 100,
@@ -90,7 +96,11 @@ const createColaCanProduct = (item: ColaCanItem): Product => {
       'zh-TW': `${item.stock} 罐`,
       en: `${item.stock} cans`
     },
-    images: [publicAsset(`products/Food/cola-${item.imageCode.toLowerCase()}-2.avif`)],
+    images: [
+      item.imageCode
+        ? publicAsset(`products/Food/cola-${item.imageCode.toLowerCase()}-2.avif`)
+        : ''
+    ],
     location: {
       'zh-TW': '現場販售',
       en: 'Available at the Booth'
