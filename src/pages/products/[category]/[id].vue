@@ -58,8 +58,8 @@ const productDetails = computed(() => localizeProductText(product.details, local
 const productShipping = computed(() => localizeProductText(product.shipping, locale.value));
 const productLocation = computed(() => localizeProductText(product.location, locale.value));
 const productRouteId = getProductRouteId(product);
-const defaultImage = product.images[0];
-const productImages = product.images.map((image, index) => ({
+const defaultImage = product.images.find(Boolean) ?? '';
+const productImages = product.images.filter(Boolean).map((image, index) => ({
   full: image,
   preview: index === 0 ? getProductThumbnail(product) : getProductImageThumbnail(image)
 }));
@@ -179,7 +179,9 @@ const specRows = computed(() => {
       value: localizeProductSpecValue(spec, locale.value)
     }));
   const hasSeriesSpec = rows.some((row) => row.key === 'series');
-  const fallbackRows: SpecRow[] = [
+  const fallbackRows: SpecRow[] = product.suppressFallbackSpecs
+    ? []
+    : [
     createFallbackSpec(
       'category',
       { 'zh-TW': '類別', en: 'Category' },
@@ -291,14 +293,16 @@ useHead(() => ({
       <div class="product-gallery">
         <div class="product-main-image">
           <img
+            v-if="selectedImage"
             :src="selectedImage"
             :alt="productName"
             loading="eager"
             fetchpriority="high"
             decoding="async"
           />
+          <div v-else class="product-main-image-placeholder" aria-hidden="true">圖片待補</div>
         </div>
-        <div class="gallery-strip mobile-gallery-strip" aria-label="Product image preview">
+        <div v-if="productImages.length" class="gallery-strip mobile-gallery-strip" aria-label="Product image preview">
           <button
             v-for="(image, index) in productImages"
             :key="image.full"
@@ -350,7 +354,7 @@ useHead(() => ({
           </div>
         </dl>
 
-        <div class="gallery-strip" aria-label="Product image preview">
+        <div v-if="productImages.length" class="gallery-strip" aria-label="Product image preview">
           <button
             v-for="(image, index) in productImages"
             :key="image.full"
@@ -474,6 +478,14 @@ useHead(() => ({
   height: 100%;
   object-fit: cover;
   object-position: center center;
+}
+
+.product-main-image-placeholder {
+  display: grid;
+  min-height: 420px;
+  place-items: center;
+  color: rgba(216, 214, 247, 0.72);
+  font-size: 1rem;
 }
 
 .gallery-strip {
@@ -658,10 +670,22 @@ h1 {
 .detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 0;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f7f3ff;
+  backdrop-filter: blur(14px);
 }
 
-.info-block,
+.info-block {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  color: #f7f3ff;
+}
+
 .related-section {
   display: grid;
   gap: 12px;
@@ -673,8 +697,16 @@ h1 {
   backdrop-filter: blur(14px);
 }
 
+.info-block:nth-child(2) {
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 .info-block.wide {
   grid-column: 1 / -1;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .info-block h2,
@@ -742,6 +774,17 @@ h1 {
     grid-template-columns: 1fr;
   }
 
+  .info-block + .info-block {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .info-block:nth-child(2) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
   .product-main-image img {
     aspect-ratio: 1 / 1.15;
     height: auto;
@@ -802,7 +845,7 @@ h1 {
 
 @media (max-width: 560px) {
   .product-shell,
-  .info-block,
+  .detail-grid,
   .related-section {
     padding: 12px;
   }

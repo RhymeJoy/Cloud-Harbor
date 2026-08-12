@@ -448,8 +448,131 @@ const createStandingPlushProduct = (item: StandingPlushItem): Product => {
   };
 };
 
+type CharacterPlushItem = {
+  id: string;
+  imageCode?: string;
+  name: LocalizedText;
+  size: LocalizedText;
+};
+
+const characterPlushItems: CharacterPlushItem[] = [
+  {
+    id: '19',
+    name: { 'zh-TW': '風雪之心', en: 'Flurry Heart' },
+    size: { 'zh-TW': '28cm × 33cm', en: '28 cm × 33 cm' }
+  },
+  {
+    id: '20',
+    name: { 'zh-TW': '天琴', en: 'Lyra Heartstrings' },
+    size: { 'zh-TW': '33cm × 33cm', en: '33 cm × 33 cm' }
+  },
+  {
+    id: '21',
+    name: { 'zh-TW': '糖糖', en: 'Bon Bon' },
+    size: { 'zh-TW': '33cm × 33cm', en: '33 cm × 33 cm' }
+  },
+  {
+    id: '22',
+    name: { 'zh-TW': '吉爾達', en: 'Gilda' },
+    size: { 'zh-TW': '33cm × 33cm', en: '33 cm × 33 cm' }
+  },
+  {
+    id: '23',
+    imageCode: 'ab',
+    name: { 'zh-TW': '可愛軍團｜蘋果麗麗', en: 'CMC | Apple Bloom' },
+    size: { 'zh-TW': '30cm × 33cm', en: '30 cm × 33 cm' }
+  },
+  {
+    id: '24',
+    imageCode: 'sc',
+    name: { 'zh-TW': '可愛軍團｜醒目露露', en: 'CMC | Scootaloo' },
+    size: { 'zh-TW': '30cm × 33cm', en: '30 cm × 33 cm' }
+  },
+  {
+    id: '25',
+    imageCode: 'sb',
+    name: { 'zh-TW': '可愛軍團｜甜心寶寶', en: 'CMC | Sweetie Belle' },
+    size: { 'zh-TW': '30cm × 33cm', en: '30 cm × 33 cm' }
+  }
+];
+
+const createCharacterPlushProduct = (item: CharacterPlushItem): Product => ({
+  id: item.id,
+  category: 'plush',
+  price: 400,
+  originalPrice: 450,
+  stock: 1,
+  stockText: {
+    'zh-TW': '1 隻',
+    en: '1 plush toy'
+  },
+  images: item.imageCode
+    ? [
+        publicAsset(`products/Plush/${item.imageCode}.avif`),
+        publicAsset('products/Plush/cmc.avif')
+      ]
+    : [''],
+  suppressFallbackSpecs: true,
+  location: {
+    'zh-TW': '攤位現場購買',
+    en: 'Available at the Booth'
+  },
+  name: {
+    'zh-TW': `${item.name['zh-TW']} 布偶`,
+    en: `${item.name.en} Plush Toy`
+  },
+  tag: item.name,
+  description: {
+    'zh-TW': `${item.name['zh-TW']} 高品質彩虹小馬布偶，填充 PP 棉，採用水晶超柔短絨面料，適合展示與收藏。`,
+    en: `${item.name.en} My Little Pony plush toy filled with PP cotton and covered in crystal-soft short plush fabric, suitable for display and collecting.`
+  },
+  details: {
+    'zh-TW': `角色：${item.name['zh-TW']}。尺寸約 ${item.size['zh-TW']}；填充材質為 PP 棉，外層面料為水晶超柔短絨面料。每款各 1 隻。`,
+    en: `Character: ${item.name.en}. Approximate size: ${item.size.en}. Filling: PP cotton. Fabric: crystal-soft short plush. One available for this character.`
+  },
+  shipping: {
+    'zh-TW': '以攤位現場購買與取貨為主，數量有限，售完為止。',
+    en: 'Primarily available for onsite purchase and pickup. Quantities are limited and available while supplies last.'
+  },
+  badges: [
+    item.name,
+    { 'zh-TW': '布偶', en: 'Plush Toy' },
+    { 'zh-TW': 'PP 棉填充', en: 'PP Cotton Filling' },
+    { 'zh-TW': '各 1 隻', en: 'One Each' }
+  ],
+  highlights: [
+    {
+      'zh-TW': `角色：${item.name['zh-TW']}。`,
+      en: `Character: ${item.name.en}.`
+    },
+    {
+      'zh-TW': '填充 PP 棉，觸感柔軟。',
+      en: 'Filled with soft PP cotton.'
+    },
+    {
+      'zh-TW': '採用水晶超柔短絨面料。',
+      en: 'Made with crystal-soft short plush fabric.'
+    }
+  ],
+  specs: [
+    {
+      label: { 'zh-TW': '尺寸', en: 'Size' },
+      value: item.size
+    },
+    {
+      label: { 'zh-TW': '形式', en: 'Format' },
+      value: { 'zh-TW': '布偶', en: 'Plush Toy' }
+    },
+    {
+      label: { 'zh-TW': '角色', en: 'Character' },
+      value: item.name
+    }
+  ]
+});
+
 export const plushProducts: Product[] = [
   ...lyingPlushItems.map(createLyingPlushProduct),
   pinkiePieShoulderBag,
-  ...standingPlushItems.map(createStandingPlushProduct)
+  ...standingPlushItems.map(createStandingPlushProduct),
+  ...characterPlushItems.map(createCharacterPlushProduct)
 ];

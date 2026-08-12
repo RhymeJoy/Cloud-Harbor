@@ -68,12 +68,14 @@ const productImage = computed(() => getProductThumbnail(props.item));
   >
     <div class="product-image-wrap">
       <img
+        v-if="productImage"
         :src="productImage"
         :alt="productName"
         :loading="imageLoading"
         :fetchpriority="imageFetchPriority"
         decoding="async"
       />
+      <div v-else class="product-image-placeholder" aria-hidden="true">圖片待補</div>
       <span class="shop-badge">Cloud Harbor</span>
     </div>
     <div class="product-body">
@@ -133,6 +135,14 @@ const productImage = computed(() => getProductThumbnail(props.item));
   height: auto;
   object-fit: cover;
   display: block;
+}
+
+.product-image-placeholder {
+  display: grid;
+  aspect-ratio: 1 / 1;
+  place-items: center;
+  color: rgba(216, 214, 247, 0.72);
+  font-size: 0.9rem;
 }
 
 .shop-badge {

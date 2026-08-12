@@ -6,6 +6,7 @@ import { bodyPillows } from './products/bodyPillows';
 import { foodProducts } from './products/food';
 import { hairAccessoryProducts } from './products/hairAccessories';
 import { plushProducts } from './products/plush';
+import { otherProducts } from './products/other';
 import { puzzleProducts } from './products/puzzles';
 import { redEnvelopes } from './products/redEnvelopes';
 import { yearlyDecorations } from './products/yearlyDecorations';
@@ -175,6 +176,7 @@ export const products: Product[] = [
   ...foodProducts,
   ...plushProducts,
   ...badgeProducts,
+  ...otherProducts,
   ...bookProducts,
   ...hairAccessoryProducts,
   ...puzzleProducts,

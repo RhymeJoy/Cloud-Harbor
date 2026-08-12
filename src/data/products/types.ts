@@ -51,4 +51,5 @@ export type Product = {
   badges: LocalizedText[];
   highlights: LocalizedText[];
   specs: ProductSpec[];
+  suppressFallbackSpecs?: boolean;
 };
