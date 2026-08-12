@@ -458,21 +458,25 @@ type CharacterPlushItem = {
 const characterPlushItems: CharacterPlushItem[] = [
   {
     id: '19',
+    imageCode: 'flurry',
     name: { 'zh-TW': '風雪之心', en: 'Flurry Heart' },
     size: { 'zh-TW': '28cm × 33cm', en: '28 cm × 33 cm' }
   },
   {
     id: '20',
+    imageCode: 'lyra',
     name: { 'zh-TW': '天琴', en: 'Lyra Heartstrings' },
     size: { 'zh-TW': '33cm × 33cm', en: '33 cm × 33 cm' }
   },
   {
     id: '21',
+    imageCode: 'bon',
     name: { 'zh-TW': '糖糖', en: 'Bon Bon' },
     size: { 'zh-TW': '33cm × 33cm', en: '33 cm × 33 cm' }
   },
   {
     id: '22',
+    imageCode: 'gilda',
     name: { 'zh-TW': '吉爾達', en: 'Gilda' },
     size: { 'zh-TW': '33cm × 33cm', en: '33 cm × 33 cm' }
   },
