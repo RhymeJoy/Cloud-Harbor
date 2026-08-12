@@ -320,9 +320,9 @@ type CharacterNoteItem = {
 const characterNoteItems: CharacterNoteItem[] = [
   { id: '5', imageCode: 'derpy', character: { 'zh-TW': '小呆', en: 'Derpy' } },
   { id: '6', imageCode: 'ts', character: { 'zh-TW': '暮光閃閃', en: 'Twilight Sparkle' } },
-  { id: '7', imageCode: 'luna', character: { 'zh-TW': '月亮公主', en: 'Princess Luna' } },
+  // { id: '9', imageCode: 'luna', character: { 'zh-TW': '月亮公主', en: 'Princess Luna' } },
   { id: '8', imageCode: 'pp', character: { 'zh-TW': '碧琪', en: 'Pinkie Pie' } },
-  { id: '9', imageCode: 'ss', character: { 'zh-TW': '晴晴', en: 'Sunny Starscout' } }
+  { id: '7', imageCode: 'ss', character: { 'zh-TW': '晴晴', en: 'Sunny Starscout' } }
 ];
 
 const createCharacterNoteProduct = (item: CharacterNoteItem): Product => ({
