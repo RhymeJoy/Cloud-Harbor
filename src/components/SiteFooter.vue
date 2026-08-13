@@ -8,8 +8,9 @@ import { routeHref, useAppRoute } from '../composables/useAppRoute';
 const logoSrc = publicAsset('favicon.ico');
 const homeHref = publicAsset();
 const currentYear = new Date().getFullYear();
-const { locale, locales, setLocale, t, tm } = useI18n();
+const { currentLocale, locales, setLocale, t, tm } = useI18n();
 const { isProductsPage, isProductDetailPage } = useAppRoute();
+const isLocaleActive = (code: string) => currentLocale.value.code === code;
 const footerNavLinks = computed(() => {
   const links = isProductsPage.value
     ? [{ href: routeHref(), label: t('footer.home') }]
@@ -52,8 +53,8 @@ const { currentQuote, isQuoteFadingOut } = useQuotes(quotes, 10000, t('footer.qu
               :key="option.code"
               type="button"
               class="lang-link"
-              :class="{ active: locale === option.code }"
-              :aria-pressed="locale === option.code"
+              :class="{ active: isLocaleActive(option.code) }"
+              :aria-pressed="isLocaleActive(option.code)"
               @click="setLocale(option.code)"
             >
               {{ option.label }}

@@ -112,6 +112,7 @@ const fallbackFormats: Record<ProductCategory, LocalizedText> = {
   figures: { 'zh-TW': '手辦', en: 'Figure' },
   bandages: { 'zh-TW': 'OK 繃', en: 'Bandage' },
   'card-skins': { 'zh-TW': '造型卡貼', en: 'Card Sticker' },
+  'playing-cards': { 'zh-TW': '撲克牌', en: 'Playing Cards' },
   stickers: { 'zh-TW': '貼紙', en: 'Sticker' },
   rulers: { 'zh-TW': '造型尺', en: 'Shaped Ruler' },
   medals: { 'zh-TW': '獎牌', en: 'Medal' },
@@ -190,7 +191,7 @@ const specRows = computed(() => {
     ...(!hasSeriesSpec
       ? [createFallbackSpec('format', { 'zh-TW': '形式', en: 'Format' }, specLabel(fallbackFormats[product.category]))]
       : []),
-    ...(productCharacters.value
+    ...(productCharacters.value && !product.suppressFallbackCharacter
       ? [createFallbackSpec('character', { 'zh-TW': '角色', en: 'Character' }, productCharacters.value)]
       : []),
     createFallbackSpec('id', { 'zh-TW': '編號', en: 'ID' }, productRouteId),
@@ -222,6 +223,7 @@ const relatedCategoryGroups: Partial<Record<ProductCategory, ProductCategory[]>>
     'figures',
     'bandages',
     'card-skins',
+    'playing-cards',
     'stickers',
     'rulers',
     'medals',

@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { onMounted } from 'vue';
 import SiteFooter from './components/SiteFooter.vue';
 import { createSiteOgMeta } from './composables/useSiteSeo';
-import { useI18n } from './i18n';
+import { initializeLocale, useI18n } from './i18n';
 
 const { currentLocale, locale, t } = useI18n();
+
+onMounted(initializeLocale);
 
 useHead(() => {
   const title = t('site.title');

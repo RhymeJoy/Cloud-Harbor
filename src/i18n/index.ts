@@ -83,7 +83,17 @@ const readInitialLocale = (): LocaleCode => {
   return normalizeLocale(window.navigator?.language);
 };
 
-const locale = ref<LocaleCode>(readInitialLocale());
+// Keep the server and the first client render identical. The browser-specific
+// locale is applied once the app has mounted to avoid hydration mismatches.
+const locale = ref<LocaleCode>(fallbackLocale);
+
+export const initializeLocale = () => {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  locale.value = readInitialLocale();
+};
 
 const readNestedMessage = (source: MessageTree, path: string) =>
   path.split('.').reduce<MessageValue | undefined>(
