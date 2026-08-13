@@ -14,7 +14,7 @@ type NewSmallGoodItem = {
 
 const newKeychainItems: NewSmallGoodItem[] = [
   {
-    id: '10',
+    id: '9',
     category: 'keychains',
     image: 'keychain-celestia',
     price: 50,
@@ -24,7 +24,7 @@ const newKeychainItems: NewSmallGoodItem[] = [
     format: { 'zh-TW': '壓克力鑰匙圈', en: 'Acrylic Keychain' }
   },
   {
-    id: '11',
+    id: '10',
     category: 'keychains',
     image: 'keychain-ts',
     price: 50,
@@ -34,7 +34,7 @@ const newKeychainItems: NewSmallGoodItem[] = [
     format: { 'zh-TW': '壓克力鑰匙圈', en: 'Acrylic Keychain' }
   },
   {
-    id: '12',
+    id: '11',
     category: 'keychains',
     image: 'keychain-luna',
     price: 50,
@@ -52,7 +52,7 @@ const createNewSmallGoodProduct = (item: NewSmallGoodItem): Product => ({
   originalPrice: item.originalPrice,
   stock: 1,
   stockText: { 'zh-TW': '1 個', en: '1 available' },
-  images: [publicAsset(`products/Badges/${item.image}.avif`)],
+  images: [publicAsset(`products/keychains/${item.image}.avif`)],
   location: { 'zh-TW': '現場販售', en: 'Available at the Booth' },
   name: item.title,
   tag: item.character,
@@ -98,7 +98,7 @@ const legacyKeychainProducts: Product[] = [
       en: '1 available'
     },
     images: [
-      publicAsset('products/Badges/keychain-ts-large.avif')
+      publicAsset('products/keychains/keychain-ts-large.avif')
     ],
     location: {
       'zh-TW': '現場販售',
@@ -169,7 +169,7 @@ const legacyKeychainProducts: Product[] = [
       en: '1 available'
     },
     images: [
-      publicAsset('products/Badges/protection-charm-ts.avif')
+      publicAsset('products/keychains/protection-charm-ts.avif')
     ],
     location: {
       'zh-TW': '現場販售',
@@ -240,7 +240,7 @@ const legacyKeychainProducts: Product[] = [
       en: '1 available'
     },
     images: [
-      publicAsset('products/Badges/protection-charm-aj.avif')
+      publicAsset('products/keychains/protection-charm-aj.avif')
     ],
     location: {
       'zh-TW': '現場販售',
@@ -311,7 +311,7 @@ const legacyKeychainProducts: Product[] = [
       en: '1 available'
     },
     images: [
-      publicAsset('products/Badges/protection-charm-rr.avif')
+      publicAsset('products/keychains/protection-charm-rr.avif')
     ],
     location: {
       'zh-TW': '現場販售',
@@ -372,7 +372,7 @@ const legacyKeychainProducts: Product[] = [
     ]
   },
   ...([{
-    id: '9',
+    id: '5',
     category: 'keychains',
     image: 'protection-charm-pp',
     price: 70,
@@ -382,7 +382,7 @@ const legacyKeychainProducts: Product[] = [
     format: { 'zh-TW': '御守鑰匙圈', en: 'Charm Keychain' }
   }] satisfies NewSmallGoodItem[]).map(createNewSmallGoodProduct),
   {
-    id: '5',
+    id: '6',
     category: 'keychains',
     price: 60,
     originalPrice: 70,
@@ -392,7 +392,7 @@ const legacyKeychainProducts: Product[] = [
       en: '1 available'
     },
     images: [
-      publicAsset('products/Badges/keychain-aj.avif')
+      publicAsset('products/keychains/keychain-aj.avif')
     ],
     location: {
       'zh-TW': '現場販售',
@@ -453,7 +453,7 @@ const legacyKeychainProducts: Product[] = [
     ]
   },
   {
-    id: '6',
+    id: '7',
     category: 'keychains',
     price: 60,
     originalPrice: 70,
@@ -463,7 +463,7 @@ const legacyKeychainProducts: Product[] = [
       en: '1 available'
     },
     images: [
-      publicAsset('products/Badges/keychain-rd.avif')
+      publicAsset('products/keychains/keychain-rd.avif')
     ],
     location: {
       'zh-TW': '現場販售',
@@ -524,7 +524,7 @@ const legacyKeychainProducts: Product[] = [
     ]
   },
   {
-    id: '7',
+    id: '8',
     category: 'keychains',
     price: 60,
     originalPrice: 70,
@@ -534,7 +534,7 @@ const legacyKeychainProducts: Product[] = [
       en: '1 available'
     },
     images: [
-      publicAsset('products/Badges/keychain-ts-seapony.avif')
+      publicAsset('products/keychains/keychain-ts-seapony.avif')
     ],
     location: {
       'zh-TW': '現場販售',
@@ -600,15 +600,16 @@ const legacyKeychainProducts: Product[] = [
 type CharacterKeychainItem = {
   id: string;
   character: LocalizedText;
+  image: string;
 };
 
 const characterKeychainItems: CharacterKeychainItem[] = [
-  { id: '8', character: { 'zh-TW': '暮光閃閃', en: 'Twilight Sparkle' } },
-  { id: '9', character: { 'zh-TW': '珍奇', en: 'Rarity' } },
-  { id: '10', character: { 'zh-TW': '雲寶', en: 'Rainbow Dash' } },
-  { id: '11', character: { 'zh-TW': '碧琪', en: 'Pinkie Pie' } },
-  { id: '12', character: { 'zh-TW': '柔柔', en: 'Fluttershy' } },
-  { id: '13', character: { 'zh-TW': '蘋果嘉兒', en: 'Applejack' } }
+  { id: '12', character: { 'zh-TW': '暮光閃閃', en: 'Twilight Sparkle' }, image: 'ts' },
+  { id: '13', character: { 'zh-TW': '珍奇', en: 'Rarity' }, image: 'rr' },
+  { id: '14', character: { 'zh-TW': '雲寶', en: 'Rainbow Dash' }, image: 'rd' },
+  { id: '15', character: { 'zh-TW': '碧琪', en: 'Pinkie Pie' }, image: 'pp' },
+  { id: '16', character: { 'zh-TW': '柔柔', en: 'Fluttershy' }, image: 'fs' },
+  { id: '17', character: { 'zh-TW': '蘋果嘉兒', en: 'Applejack' }, image: 'aj' }
 ];
 
 const createCharacterKeychainProduct = (item: CharacterKeychainItem): Product => ({
@@ -621,7 +622,7 @@ const createCharacterKeychainProduct = (item: CharacterKeychainItem): Product =>
     'zh-TW': '2 個',
     en: '2 available'
   },
-  images: [''],
+  images: [publicAsset(`products/keychains/${item.image}.avif`)],
   location: {
     'zh-TW': '現場販售',
     en: 'Available at the Booth'
@@ -681,4 +682,3 @@ export const keychainProducts: Product[] = [
   ...legacyKeychainProducts,
   ...characterKeychainProducts
 ];
-
