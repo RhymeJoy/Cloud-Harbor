@@ -451,6 +451,8 @@ const createStandingPlushProduct = (item: StandingPlushItem): Product => {
 type CharacterPlushItem = {
   id: string;
   imageCode?: string;
+  price: number;
+  originalPrice: number | string;
   name: LocalizedText;
   size: LocalizedText;
 };
@@ -459,42 +461,56 @@ const characterPlushItems: CharacterPlushItem[] = [
   {
     id: '19',
     imageCode: 'flurry',
+    price: 400,
+    originalPrice: 450,
     name: { 'zh-TW': '風雪之心', en: 'Flurry Heart' },
     size: { 'zh-TW': '28cm × 33cm', en: '28 cm × 33 cm' }
   },
   {
     id: '20',
     imageCode: 'lyra',
+    price: 400,
+    originalPrice: 450,
     name: { 'zh-TW': '天琴', en: 'Lyra Heartstrings' },
     size: { 'zh-TW': '33cm × 33cm', en: '33 cm × 33 cm' }
   },
   {
     id: '21',
     imageCode: 'bon',
+    price: 400,
+    originalPrice: 450,
     name: { 'zh-TW': '糖糖', en: 'Bon Bon' },
     size: { 'zh-TW': '33cm × 33cm', en: '33 cm × 33 cm' }
   },
   {
     id: '22',
     imageCode: 'gilda',
+    price: 400,
+    originalPrice: 450,
     name: { 'zh-TW': '吉爾達', en: 'Gilda' },
     size: { 'zh-TW': '33cm × 33cm', en: '33 cm × 33 cm' }
   },
   {
     id: '23',
     imageCode: 'ab',
+    price: 400,
+    originalPrice: 450,
     name: { 'zh-TW': '可愛軍團｜蘋果麗麗', en: 'CMC | Apple Bloom' },
     size: { 'zh-TW': '30cm × 33cm', en: '30 cm × 33 cm' }
   },
   {
     id: '24',
     imageCode: 'sc',
+    price: 400,
+    originalPrice: 450,
     name: { 'zh-TW': '可愛軍團｜醒目露露', en: 'CMC | Scootaloo' },
     size: { 'zh-TW': '30cm × 33cm', en: '30 cm × 33 cm' }
   },
   {
     id: '25',
     imageCode: 'sb',
+    price: 400,
+    originalPrice: 450,
     name: { 'zh-TW': '可愛軍團｜甜心寶寶', en: 'CMC | Sweetie Belle' },
     size: { 'zh-TW': '30cm × 33cm', en: '30 cm × 33 cm' }
   }
@@ -503,8 +519,8 @@ const characterPlushItems: CharacterPlushItem[] = [
 const createCharacterPlushProduct = (item: CharacterPlushItem): Product => ({
   id: item.id,
   category: 'plush',
-  price: 400,
-  originalPrice: 450,
+  price: item.price,
+  originalPrice: item.originalPrice,
   stock: 1,
   stockText: {
     'zh-TW': '1 隻',

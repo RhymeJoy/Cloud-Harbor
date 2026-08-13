@@ -67,6 +67,7 @@ const categoryGroups: Partial<Record<ProductCategory, ProductCategory[]>> = {
     'figures',
     'bandages',
     'card-skins',
+    'playing-cards',
     'stickers',
     'rulers',
     'medals',

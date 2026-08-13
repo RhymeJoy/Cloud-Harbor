@@ -3,6 +3,7 @@ import { badgeProducts } from './products/badges';
 import { bookmarkProducts } from './products/bookmarks';
 import { bookProducts } from './products/books';
 import { bodyPillows } from './products/bodyPillows';
+import { keychainProducts } from './products/Keychains';
 import { foodProducts } from './products/food';
 import { hairAccessoryProducts } from './products/hairAccessories';
 import { plushProducts } from './products/plush';
@@ -109,6 +110,10 @@ export const productCategoryLabels: Record<ProductCategory, LocalizedText> = {
     'zh-TW': '小物',
     en: 'Small Goods'
   },
+  'playing-cards': {
+    'zh-TW': '小物',
+    en: 'Small Goods'
+  },
   postcards: {
     'zh-TW': '書籍',
     en: 'Books'
@@ -150,6 +155,7 @@ export const productCategoryCodes: Record<ProductCategory, ProductCategoryCode> 
   figures: 'fg',
   bandages: 'ba',
   'card-skins': 'cs',
+  'playing-cards': 'cd',
   stickers: 'st',
   rulers: 'rl',
   medals: 'md',
@@ -177,6 +183,7 @@ export const products: Product[] = [
   ...plushProducts,
   ...badgeProducts,
   ...otherProducts,
+  ...keychainProducts,
   ...bookProducts,
   ...hairAccessoryProducts,
   ...puzzleProducts,

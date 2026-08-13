@@ -392,6 +392,93 @@ const createCharacterNoteProduct = (item: CharacterNoteItem): Product => ({
   ]
 });
 
+type A5NotebookItem = {
+  id: string;
+  character: {
+    'zh-TW': string;
+    en: string;
+  };
+  stock: number;
+};
+
+const a5NotebookItems: A5NotebookItem[] = [
+  { id: 'a5-ts', character: { 'zh-TW': '暮光閃閃', en: 'Twilight Sparkle' }, stock: 1 },
+  { id: 'a5-fs', character: { 'zh-TW': '柔柔', en: 'Fluttershy' }, stock: 1 },
+  { id: 'a5-pp', character: { 'zh-TW': '碧琪', en: 'Pinkie Pie' }, stock: 1 },
+  { id: 'a5-rd', character: { 'zh-TW': '雲寶', en: 'Rainbow Dash' }, stock: 2 },
+  { id: 'a5-aj', character: { 'zh-TW': '蘋果嘉兒', en: 'Applejack' }, stock: 1 },
+  { id: 'a5-rr', character: { 'zh-TW': '珍奇', en: 'Rarity' }, stock: 1 }
+];
+
+const createA5NotebookProduct = (item: A5NotebookItem): Product => ({
+  id: item.id,
+  category: 'books',
+  price: 350,
+  stock: item.stock,
+  stockText: {
+    'zh-TW': `${item.stock} 本`,
+    en: `${item.stock} ${item.stock === 1 ? 'copy' : 'copies'}`
+  },
+  images: [''],
+  location: {
+    'zh-TW': '現場販售',
+    en: 'Available at the Booth'
+  },
+  name: {
+    'zh-TW': `${item.character['zh-TW']} A5 造型筆記本`,
+    en: `${item.character.en} A5 Themed Notebook`
+  },
+  tag: item.character,
+  description: {
+    'zh-TW': `${item.character['zh-TW']}造型 A5 筆記本，共 144 頁，附膠套，適合日常書寫與收藏。`,
+    en: `An A5 ${item.character.en} themed notebook with 144 pages and a protective plastic cover, suitable for everyday writing or collecting.`
+  },
+  details: {
+    'zh-TW': `此款為${item.character['zh-TW']}角色設計，A5 尺寸、144 頁並附膠套。目前庫存 ${item.stock} 本，實際品況以現場為準。`,
+    en: `This ${item.character.en} design is A5 size with 144 pages and a protective plastic cover. ${item.stock} ${item.stock === 1 ? 'copy is' : 'copies are'} available; final condition is confirmed at the booth.`
+  },
+  shipping: {
+    'zh-TW': '以現場販售與取貨為主，數量有限，售完為止。',
+    en: 'Primarily available for onsite purchase and pickup while supplies last.'
+  },
+  badges: [
+    item.character,
+    { 'zh-TW': 'A5 筆記本', en: 'A5 Notebook' },
+    { 'zh-TW': '144 頁', en: '144 Pages' },
+    { 'zh-TW': '附膠套', en: 'Protective Cover' }
+  ],
+  highlights: [
+    {
+      'zh-TW': `${item.character['zh-TW']}角色造型封面。`,
+      en: `Features a ${item.character.en} themed cover.`
+    },
+    { 'zh-TW': 'A5 尺寸，共 144 頁。', en: 'A5 format with 144 pages.' },
+    { 'zh-TW': '附膠套，可保護筆記本封面。', en: 'Includes a protective plastic cover.' }
+  ],
+  specs: [
+    {
+      label: { 'zh-TW': '分類', en: 'Category' },
+      value: { 'zh-TW': '書籍', en: 'Books' }
+    },
+    {
+      label: { 'zh-TW': '形式', en: 'Format' },
+      value: { 'zh-TW': 'A5 造型筆記本', en: 'A5 Themed Notebook' }
+    },
+    {
+      label: { 'zh-TW': '頁數', en: 'Pages' },
+      value: { 'zh-TW': '144 頁', en: '144 pages' }
+    },
+    {
+      label: { 'zh-TW': '配件', en: 'Accessory' },
+      value: { 'zh-TW': '膠套', en: 'Protective Plastic Cover' }
+    },
+    {
+      label: { 'zh-TW': '角色', en: 'Character' },
+      value: item.character
+    }
+  ]
+});
+
 const postcardProducts: Product[] = [
   {
     id: '1',
@@ -541,5 +628,6 @@ const postcardProducts: Product[] = [
 export const bookProducts: Product[] = [
   ...existingBookProducts,
   ...characterNoteItems.map(createCharacterNoteProduct),
+  ...a5NotebookItems.map(createA5NotebookProduct),
   ...postcardProducts
 ];
