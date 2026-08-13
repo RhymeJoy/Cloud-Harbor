@@ -1,10 +1,9 @@
-import { productDetailRoutes } from './src/data/products';
+import { productDetailRoutes } from './app/data/products';
 
 const sitemapRoutes = ['/', '/products', ...productDetailRoutes];
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-07-14',
-  srcDir: 'src/',
   modules: ['@nuxtjs/sitemap'],
   css: ['~/style.css'],
   app: {
