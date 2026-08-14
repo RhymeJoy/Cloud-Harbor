@@ -21,19 +21,19 @@ const colaCanItems: ColaCanItem[] = [
   {
     id: '1',
     imageCode: 'TS',
-    stock: 1,
+    stock: 6,
     character: { 'zh-TW': '暮光閃閃', en: 'Twilight Sparkle' }
   },
   {
     id: '2',
     imageCode: 'RD',
-    stock: 6,
+    stock: 5,
     character: { 'zh-TW': '雲寶', en: 'Rainbow Dash' }
   },
   {
     id: '3',
     imageCode: 'RR',
-    stock: 2,
+    stock: 5,
     character: { 'zh-TW': '珍奇', en: 'Rarity' }
   },
   {
@@ -45,7 +45,7 @@ const colaCanItems: ColaCanItem[] = [
   {
     id: '5',
     imageCode: 'FS',
-    stock: 2,
+    stock: 5,
     character: { 'zh-TW': '柔柔', en: 'Fluttershy' }
   },
   {
@@ -57,7 +57,7 @@ const colaCanItems: ColaCanItem[] = [
   {
     id: '7',
     // imageCode: 'Luna',
-    stock: 1,
+    stock: 5,
     character: { 'zh-TW': '月亮公主', en: 'Princess Luna' }
   }
 ];
@@ -90,7 +90,7 @@ const createColaCanProduct = (item: ColaCanItem): Product => {
   return {
     id: item.id,
     category: 'food',
-    price: 60,
+    price: 80,
     stock: item.stock,
     stockText: {
       'zh-TW': `${item.stock} 罐`,
@@ -102,7 +102,7 @@ const createColaCanProduct = (item: ColaCanItem): Product => {
         : ''
     ],
     location: {
-      'zh-TW': '現場販售',
+      'zh-TW': '現場販售(可議價)',
       en: 'Available at the Booth'
     },
     name: {

@@ -152,6 +152,146 @@ const createMcDonaldsFigureProduct = (variant: McDonaldsFigureVariant): Product 
   ]
 });
 
+type AcrylicStandItem = {
+  id: string;
+  image: string;
+  character: LocalizedText;
+  name: LocalizedText;
+  description: LocalizedText;
+  details: LocalizedText;
+};
+
+const createAcrylicStandProduct = (item: AcrylicStandItem): Product => ({
+  id: item.id,
+  category: 'acrylic-stands',
+  price: 100,
+  stock: 2,
+  stockText: { 'zh-TW': '2 個', en: '2 available' },
+  images: [publicAsset(`products/Badges/${item.image}`)],
+  location: { 'zh-TW': '現場販售', en: 'Available at the Booth' },
+  name: item.name,
+  tag: { 'zh-TW': '壓克力立牌', en: 'Acrylic Stand' },
+  description: item.description,
+  details: item.details,
+  shipping: {
+    'zh-TW': '以現場購買與取貨為主，數量有限，售完為止。',
+    en: 'Primarily available for onsite purchase and pickup. Quantities are limited and available while supplies last.'
+  },
+  badges: [
+    { 'zh-TW': '壓克力立牌', en: 'Acrylic Stand' },
+    item.character,
+    { 'zh-TW': '庫存 2 個', en: '2 Available' }
+  ],
+  highlights: [
+    {
+      'zh-TW': `${item.character['zh-TW']}角色造型，適合收藏與桌面展示。`,
+      en: `${item.character.en} character design for collecting and desk display.`
+    },
+    {
+      'zh-TW': '透明壓克力材質搭配獨立底座，擺放穩固。',
+      en: 'Clear acrylic piece with a separate display base for stable placement.'
+    },
+    {
+      'zh-TW': '現場販售，每款庫存 2 個。',
+      en: 'Available at the booth, with two pieces in stock for this design.'
+    }
+  ],
+  specs: [
+    { label: { 'zh-TW': '分類', en: 'Category' }, value: { 'zh-TW': '小物', en: 'Small Goods' } },
+    { label: { 'zh-TW': '形式', en: 'Format' }, value: { 'zh-TW': '壓克力立牌', en: 'Acrylic Stand' } },
+    { label: { 'zh-TW': '角色', en: 'Character' }, value: item.character },
+    { label: { 'zh-TW': '販售方式', en: 'Sales' }, value: { 'zh-TW': '現場販售', en: 'Available at the Booth' } }
+  ],
+  suppressFallbackCharacter: true
+});
+
+const newAcrylicStandProducts: Product[] = [
+  createAcrylicStandProduct({
+    id: '4',
+    image: 'aj-stand.avif',
+    character: { 'zh-TW': '蘋果嘉兒', en: 'Applejack' },
+    name: { 'zh-TW': '蘋果嘉兒造型壓克力立牌', en: 'Applejack Acrylic Stand' },
+    description: {
+      'zh-TW': '蘋果嘉兒造型壓克力立牌，以俐落又充滿活力的姿態呈現她可靠直率的角色魅力，適合放在書桌、展示櫃或收藏空間。',
+      en: 'An Applejack acrylic stand featuring her confident, energetic character design. A cheerful accent for a desk, display shelf, or My Little Pony collection.'
+    },
+    details: {
+      'zh-TW': '以蘋果嘉兒角色插畫製作，搭配透明底座方便站立展示。橘色與蘋果主題細節醒目，能和其他角色立牌一起組成完整收藏陣容。',
+      en: 'Made with an Applejack character illustration and a clear base for easy standing display. The warm orange palette and apple-themed details pair well with other character stands.'
+    }
+  }),
+  createAcrylicStandProduct({
+    id: '5',
+    image: 'fs-stand.avif',
+    character: { 'zh-TW': '柔柔', en: 'Fluttershy' },
+    name: { 'zh-TW': '柔柔造型壓克力立牌', en: 'Fluttershy Acrylic Stand' },
+    description: {
+      'zh-TW': '柔柔造型壓克力立牌，以柔和可愛的角色氛圍呈現她溫柔親切的一面，適合替房間、書桌或收藏展示增添一點療癒感。',
+      en: 'A Fluttershy acrylic stand with a soft and charming character design. A gentle, soothing addition to a room, desk, or My Little Pony display.'
+    },
+    details: {
+      'zh-TW': '以柔柔插畫製作，搭配透明底座可直接立於平面展示。淡雅配色與細緻造型適合單獨擺放，也適合和其他角色一起收藏。',
+      en: 'Featuring a Fluttershy illustration with a clear display base. Its delicate colors work beautifully on its own or as part of a larger character collection.'
+    }
+  }),
+  createAcrylicStandProduct({
+    id: '6',
+    image: 'pp-stand.avif',
+    character: { 'zh-TW': '碧琪', en: 'Pinkie Pie' },
+    name: { 'zh-TW': '碧琪造型壓克力立牌', en: 'Pinkie Pie Acrylic Stand' },
+    description: {
+      'zh-TW': '碧琪造型壓克力立牌，以繽紛活潑的設計捕捉她熱情又充滿驚喜的個性，適合為桌面和收藏展示帶來明亮歡樂的氣氛。',
+      en: 'A colorful Pinkie Pie acrylic stand that captures her lively and playful personality. A bright, cheerful piece for a desk or My Little Pony collection.'
+    },
+    details: {
+      'zh-TW': '以碧琪角色插畫製作，搭配透明底座方便展示。繽紛配色與可愛姿態十分吸睛，適合放在工作區、展示櫃或和其他角色立牌並列收藏。',
+      en: 'Made from a Pinkie Pie character illustration with a clear base for display. Its colorful palette and cheerful pose make it stand out alongside other character designs.'
+    }
+  }),
+  createAcrylicStandProduct({
+    id: '7',
+    image: 'rd-stand.avif',
+    character: { 'zh-TW': '雲寶', en: 'Rainbow Dash' },
+    name: { 'zh-TW': '雲寶造型壓克力立牌', en: 'Rainbow Dash Acrylic Stand' },
+    description: {
+      'zh-TW': '雲寶造型壓克力立牌，以充滿速度感與自信的姿態呈現她帥氣俐落的一面，適合喜歡彩虹配色與動感角色收藏的粉絲。',
+      en: 'A Rainbow Dash acrylic stand featuring a confident, dynamic pose. A colorful choice for fans of energetic character displays and rainbow-themed collections.'
+    },
+    details: {
+      'zh-TW': '以雲寶角色插畫製作，搭配透明底座可穩定站立。鮮明的彩虹色彩讓立牌在桌面或展示櫃中很有存在感，也能和其他角色組合陳列。',
+      en: 'Featuring a Rainbow Dash character illustration and a clear base for stable display. The vivid rainbow colors bring strong presence to a desk or shelf and pair well with the other stands.'
+    }
+  }),
+  createAcrylicStandProduct({
+    id: '8',
+    image: 'rr-stand.avif',
+    character: { 'zh-TW': '珍奇', en: 'Rarity' },
+    name: { 'zh-TW': '珍奇造型壓克力立牌', en: 'Rarity Acrylic Stand' },
+    description: {
+      'zh-TW': '珍奇造型壓克力立牌，以優雅精緻的角色造型呈現她對時尚與寶石的品味，適合為收藏空間增添華麗亮點。',
+      en: 'An elegant Rarity acrylic stand inspired by her love of fashion and gems. A polished accent for a My Little Pony collection, desk, or display shelf.'
+    },
+    details: {
+      'zh-TW': '以珍奇角色插畫製作，搭配透明底座方便展示。紫色系與精緻細節帶出角色的時尚感，適合單獨收藏或與其他立牌搭配陳列。',
+      en: 'Made with a Rarity character illustration and a clear display base. The purple palette and refined details highlight her signature fashion-forward style.'
+    }
+  }),
+  createAcrylicStandProduct({
+    id: '9',
+    image: 'ts-stand.avif',
+    character: { 'zh-TW': '暮光閃閃', en: 'Twilight Sparkle' },
+    name: { 'zh-TW': '暮光閃閃造型壓克力立牌', en: 'Twilight Sparkle Acrylic Stand' },
+    description: {
+      'zh-TW': '暮光閃閃造型壓克力立牌，以紫色系與星光元素呈現她聰慧沉穩又充滿魔法感的角色魅力，適合收藏與桌面展示。',
+      en: 'A Twilight Sparkle acrylic stand with purple tones and a magical, starry character mood. A thoughtful addition to a desk, shelf, or My Little Pony collection.'
+    },
+    details: {
+      'zh-TW': '以暮光閃閃角色插畫製作，搭配透明底座可直接立起展示。星光與魔法感細節讓畫面更有層次，適合和其他角色立牌一起組成完整陣容。',
+      en: 'Featuring a Twilight Sparkle illustration with a clear base for standing display. Magical star details add depth and make it a natural companion to the other character stands.'
+    }
+  })
+];
+
 export const otherProducts: Product[] = [
   {
     id: '1',
@@ -383,7 +523,9 @@ export const otherProducts: Product[] = [
       'zh-TW': '1 個',
       en: '1 available'
     },
-    images: [''],
+    images: [
+      publicAsset('products/Badges/pp-human-Stand.avif')
+    ],
     location: {
       'zh-TW': '現場販售',
       en: 'Available at the Booth'
@@ -446,6 +588,7 @@ export const otherProducts: Product[] = [
       }
     ]
   },
+  ...newAcrylicStandProducts,
   {
     id: '1',
     category: 'ring-holders',

@@ -782,7 +782,7 @@ const premiumDecorationLarge = yearlyDecorationProducts.find((product) => produc
 const premiumDecorationSmall: Product = {
   ...premiumDecorationLarge,
   id: '13',
-  price: 280,
+  price: 260,
   originalPrice: 300,
   name: {
     'zh-TW': '雲寶＆碧琪雙面精品年飾 (小)',
@@ -790,7 +790,193 @@ const premiumDecorationSmall: Product = {
   }
 };
 
-export const yearlyDecorations: Product[] = [...yearlyDecorationProducts, premiumDecorationSmall].map((product) => ({
+const additionalYearlyDecorationEntries = [
+  { id: '14', imageNumber: '24' },
+  { id: '15', imageNumber: '25' },
+  { id: '16', imageNumber: '26' },
+  { id: '17', imageNumber: '27' }
+].map(({ id, imageNumber }): Product => ({
+  id,
+  ...yearlyDecorationDefaults,
+  price: 160,
+  originalPrice: 180,
+  stock: 2,
+  images: [publicAsset(`products/YearlyDecorations/${imageNumber}.avif`)],
+  location: { 'zh-TW': '現場販售', en: 'Available at the Booth' },
+  name: {
+    'zh-TW': `新春年飾 ${imageNumber}`,
+    en: `Lunar New Year Decoration ${imageNumber}`
+  },
+  tag: { 'zh-TW': '年飾', en: 'Year Decoration' },
+  description: {
+    'zh-TW': `新春主題年飾 ${imageNumber}，適合門面、牆面或攤位展示。`,
+    en: `Lunar New Year decoration ${imageNumber} for doors, walls, or booth display.`
+  },
+  details: {
+    'zh-TW': `新春年飾 ${imageNumber}，實際樣式與細節以商品圖片為準。`,
+    en: `Lunar New Year decoration ${imageNumber}; final appearance and details are shown in the product images.`
+  },
+  shipping: {
+    'zh-TW': '以現場購買與取貨為主，數量有限，售完為止。',
+    en: 'Primarily available for onsite purchase and pickup while supplies last.'
+  },
+  badges: [
+    { 'zh-TW': '新春年飾', en: 'Lunar New Year' },
+    { 'zh-TW': '現場販售', en: 'Booth Exclusive' }
+  ],
+  highlights: [
+    { 'zh-TW': `新春年飾 ${imageNumber}`, en: `Lunar New Year decoration ${imageNumber}.` },
+    { 'zh-TW': '適合門面、牆面或攤位展示。', en: 'Suitable for doors, walls, or booth display.' },
+    { 'zh-TW': '庫存 2 個。', en: 'Two items are available.' }
+  ],
+  specs: [
+    { label: { 'zh-TW': '分類', en: 'Category' }, value: { 'zh-TW': '新春年飾', en: 'Lunar New Year Decoration' } },
+    { label: { 'zh-TW': '形式', en: 'Format' }, value: { 'zh-TW': '年飾', en: 'Year Decoration' } },
+    { label: { 'zh-TW': '販售方式', en: 'Sales' }, value: { 'zh-TW': '現場販售', en: 'Available at the Booth' } }
+  ]
+}));
+
+const detailedAdditionalYearlyDecorations = [
+  {
+    id: '14',
+    imageNumber: '24',
+    price: 160,
+    originalPrice: 180,
+    stock: 2,
+    name: { 'zh-TW': '彩虹小馬四主角福字精品年飾', en: 'My Little Pony Mane 4 Fortune Character Lunar New Year Decoration' },
+    description: {
+      'zh-TW': '以蘋果嘉兒、雲寶、暮光閃閃與碧琪為主角的精品新春年飾，搭配金色福字、窗花鏤空與閃亮金粉細節，營造喜氣十足的節慶氛圍。',
+      en: 'A premium My Little Pony Lunar New Year decoration featuring Applejack, Rainbow Dash, Twilight Sparkle, and Pinkie Pie with a glittering Fortune character, paper-cut patterns, and gold accents.'
+    },
+    details: {
+      'zh-TW': '紅色底圖襯托四位角色的新春造型，中央以大型金粉福字與圓形窗花構圖聚焦視線，周圍加入元寶、金幣與節慶裝飾。直式掛飾適合門面、牆面或攤位背板，也方便收藏與保存。',
+      en: 'The red composition showcases four characters in festive outfits around a large glittering Fortune character and circular paper-cut motif. Gold ingots, coins, and New Year ornaments complete the design. Its vertical format works well on doors, walls, or a booth backdrop and is easy to store and collect.'
+    },
+    characters: { 'zh-TW': '蘋果嘉兒、雲寶、暮光閃閃、碧琪', en: 'Applejack, Rainbow Dash, Twilight Sparkle, and Pinkie Pie' },
+    format: { 'zh-TW': '精品直式掛飾', en: 'Premium Vertical Hanging Decoration' },
+    badges: [
+      { 'zh-TW': '四主角', en: 'Mane 4' },
+      { 'zh-TW': '金粉福字', en: 'Glitter Fortune' },
+      { 'zh-TW': '精品年飾', en: 'Premium Decoration' }
+    ],
+    highlights: [
+      { 'zh-TW': '四位主角共同登場，搭配完整新春造型。', en: 'Features four main characters in festive outfits.' },
+      { 'zh-TW': '大型金粉福字結合窗花、元寶與金幣裝飾。', en: 'Combines a glittering Fortune character with paper-cut, ingot, and coin details.' },
+      { 'zh-TW': '直式設計適合門面、牆面與攤位展示。', en: 'The vertical format suits doors, walls, and booth displays.' }
+    ]
+  },
+  {
+    id: '15',
+    imageNumber: '25',
+    price: 160,
+    originalPrice: 180,
+    stock: 2,
+    name: { 'zh-TW': '彩虹小馬六主角金粉馬字年飾', en: 'My Little Pony Mane 6 Glitter Horse Lunar New Year Decoration' },
+    description: {
+      'zh-TW': '集合六位主角的新春馬年年飾，以大型金粉馬字、紅金底圖與豐富節慶小物打造熱鬧又華麗的門面裝飾。',
+      en: 'A Mane 6 Lunar New Year decoration built around a large glittering Horse character, a red-and-gold background, and a lively arrangement of festive ornaments.'
+    },
+    details: {
+      'zh-TW': '碧琪、珍奇、雲寶、暮光閃閃、蘋果嘉兒與柔柔各自穿上節慶造型，圍繞中央金粉馬字與吉祥文字排列。紅色包裝、金色亮粉、元寶、蝴蝶與星星讓作品遠看醒目、近看也充滿層次，適合作為春節期間的牆面或攤位主視覺。',
+      en: 'Pinkie Pie, Rarity, Rainbow Dash, Twilight Sparkle, Applejack, and Fluttershy appear together in festive outfits around a glittering Horse character and auspicious lettering. Red packaging, gold glitter, ingots, butterflies, and stars create a bold display from a distance while rewarding a closer look.'
+    },
+    characters: { 'zh-TW': '碧琪、珍奇、雲寶、暮光閃閃、蘋果嘉兒、柔柔', en: 'Pinkie Pie, Rarity, Rainbow Dash, Twilight Sparkle, Applejack, and Fluttershy' },
+    format: { 'zh-TW': '新春直式掛飾', en: 'Lunar New Year Vertical Hanging Decoration' },
+    badges: [
+      { 'zh-TW': '六主角', en: 'Mane 6' },
+      { 'zh-TW': '馬字金粉', en: 'Glitter Horse' },
+      { 'zh-TW': '節慶掛飾', en: 'Festive Hanging Decor' }
+    ],
+    highlights: [
+      { 'zh-TW': '六位主角以完整新春造型共同登場。', en: 'Features all six main characters in festive outfits.' },
+      { 'zh-TW': '中央馬字與紅金配色帶出馬年節慶主題。', en: 'The central Horse character and red-and-gold palette capture the Horse Year theme.' },
+      { 'zh-TW': '角色、元寶、蝴蝶與星星組成豐富畫面。', en: 'Characters, ingots, butterflies, and stars create a richly layered composition.' }
+    ]
+  },
+  {
+    id: '16',
+    imageNumber: '26',
+    price: 160,
+    originalPrice: 180,
+    stock: 2,
+    name: { 'zh-TW': '碧琪、雲寶與蘋果嘉兒福字精品年飾', en: 'Pinkie Pie, Rainbow Dash & Applejack Fortune Lunar New Year Decoration' },
+    description: {
+      'zh-TW': '以碧琪、雲寶與蘋果嘉兒為主角的紅金福字年飾，結合閃亮金粉、立體邊框與大面積喜氣構圖，適合新春布置與收藏。',
+      en: 'A red-and-gold Fortune Lunar New Year decoration featuring Pinkie Pie, Rainbow Dash, and Applejack with glitter accents, layered borders, and a bold festive composition.'
+    },
+    details: {
+      'zh-TW': '碧琪與雲寶位於上方，蘋果嘉兒從右下方探身登場，三位角色共同圍繞中央的大型金粉福字與愛心造型。四角邊框、金色星點、元寶與節慶果實讓畫面兼具華麗感與可愛感，適合懸掛於入口、房門、牆面或攤位展示區。',
+      en: 'Pinkie Pie and Rainbow Dash appear above Applejack, surrounding a large glittering Fortune character and heart motif. Corner borders, gold stars, ingots, and festive fruit details balance a luxurious look with playful character art. The vertical size suits an entryway, door, wall, or booth display.'
+    },
+    characters: { 'zh-TW': '碧琪、雲寶、蘋果嘉兒', en: 'Pinkie Pie, Rainbow Dash, and Applejack' },
+    format: { 'zh-TW': '福字直式掛飾', en: 'Fortune Vertical Hanging Decoration' },
+    badges: [
+      { 'zh-TW': '三主角', en: 'Three Characters' },
+      { 'zh-TW': '福字主題', en: 'Fortune Theme' },
+      { 'zh-TW': '金粉細節', en: 'Glitter Details' }
+    ],
+    highlights: [
+      { 'zh-TW': '碧琪、雲寶與蘋果嘉兒的新春角色構圖。', en: 'Features Pinkie Pie, Rainbow Dash, and Applejack in a festive composition.' },
+      { 'zh-TW': '中央福字與愛心造型成為視覺焦點。', en: 'A Fortune character and heart motif form the visual centerpiece.' },
+      { 'zh-TW': '紅金配色與金粉裝飾適合節慶布置。', en: 'Red, gold, and glitter accents suit Lunar New Year decorating.' }
+    ]
+  },
+  {
+    id: '17',
+    imageNumber: '27',
+    price: 160,
+    originalPrice: 180,
+    stock: 2,
+    name: { 'zh-TW': '碧琪與暮光閃閃彩虹福字年飾', en: 'Pinkie Pie & Twilight Sparkle Rainbow Fortune Lunar New Year Decoration' },
+    description: {
+      'zh-TW': '碧琪與暮光閃閃共同登場的彩虹福字年飾，搭配金色馬字、愛心福牌與亮粉彩虹，呈現甜美又喜氣的新春風格。',
+      en: 'A cheerful Rainbow Fortune Lunar New Year decoration featuring Pinkie Pie and Twilight Sparkle with a glittering Horse character, heart-shaped Fortune plaques, and colorful rainbow details.'
+    },
+    details: {
+      'zh-TW': '碧琪與暮光閃閃位於畫面中央，周圍以彩虹、星星、愛心與花朵交織成活潑的節慶背景，右側與下方配置大型金粉馬字及福牌。粉紅、紫色與金色的配色突出角色的可愛氣氛，適合掛在房門、展示牆或攤位上。',
+      en: 'Pinkie Pie and Twilight Sparkle take center stage in a lively scene of rainbows, stars, hearts, and flowers, framed by a large glittering Horse character and Fortune plaques. Pink, purple, and gold tones emphasize the characters’ playful charm. It is suitable for a door, display wall, or booth.'
+    },
+    characters: { 'zh-TW': '碧琪、暮光閃閃', en: 'Pinkie Pie and Twilight Sparkle' },
+    format: { 'zh-TW': '彩虹福字直式掛飾', en: 'Rainbow Fortune Vertical Hanging Decoration' },
+    badges: [
+      { 'zh-TW': '碧琪與暮光閃閃', en: 'Pinkie Pie & Twilight' },
+      { 'zh-TW': '彩虹主題', en: 'Rainbow Theme' },
+      { 'zh-TW': '福牌與馬字', en: 'Fortune & Horse' }
+    ],
+    highlights: [
+      { 'zh-TW': '碧琪與暮光閃閃的角色主題新春設計。', en: 'A character-focused Lunar New Year design with Pinkie Pie and Twilight Sparkle.' },
+      { 'zh-TW': '彩虹、星星、愛心與花朵打造活潑背景。', en: 'Rainbows, stars, hearts, and flowers create a playful festive background.' },
+      { 'zh-TW': '金粉馬字與福牌增添節慶收藏感。', en: 'Glittering Horse and Fortune elements add a festive collectible finish.' }
+    ]
+  }
+].map(({ id, imageNumber, price, originalPrice, stock, name, description, details, characters, format, badges, highlights }): Product => ({
+  id,
+  ...yearlyDecorationDefaults,
+  price,
+  originalPrice,
+  stock,
+  suppressFallbackCharacter: true,
+  images: [publicAsset(`products/YearlyDecorations/${imageNumber}.avif`)],
+  location: { 'zh-TW': '現場販售', en: 'Available at the Booth' },
+  name,
+  tag: { 'zh-TW': '年飾', en: 'Year Decoration' },
+  description,
+  details,
+  shipping: {
+    'zh-TW': '以現場購買與取貨為主，數量有限，售完為止。',
+    en: 'Primarily available for onsite purchase and pickup while supplies last.'
+  },
+  badges,
+  highlights,
+  specs: [
+    { label: { 'zh-TW': '分類', en: 'Category' }, value: { 'zh-TW': '新春年飾', en: 'Lunar New Year Decoration' } },
+    { label: { 'zh-TW': '形式', en: 'Format' }, value: format },
+    { label: { 'zh-TW': '角色', en: 'Characters' }, value: characters },
+    { label: { 'zh-TW': '販售方式', en: 'Sales' }, value: { 'zh-TW': '現場販售', en: 'Available at the Booth' } }
+  ]
+}));
+
+export const yearlyDecorations: Product[] = [...yearlyDecorationProducts, premiumDecorationSmall, ...detailedAdditionalYearlyDecorations].map((product) => ({
   ...product,
   stockText: getYearlyDecorationStockText(product.stock)
 }));
